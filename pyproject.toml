@@ -1,0 +1,26 @@
+[project]
+name = "ocr-pipeline"
+version = "0.1.0"
+description = "Duale OCR- und KI-Text-Pipeline für deutsche akademische PDFs"
+requires-python = ">=3.11"
+
+dependencies = [
+    "ocrmypdf>=16",
+    "pypdf>=4",
+    "google-antigravity",
+    "watchfiles",         # für den Watch-Folder-Trigger
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio",
+]
+
+[project.scripts]
+ocr-run    = "run_pipeline:main"
+ocr-agent  = "agent:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

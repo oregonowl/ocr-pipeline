@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+# OCR-Ausgaben (nicht einchecken)
+*_durchsuchbar.pdf
+*_ki_text.md
+# Watch-Folder-Inhalt ignorieren, Ordner selbst behalten
+eingang/*
+!eingang/.gitkeep
