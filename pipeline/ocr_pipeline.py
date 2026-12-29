@@ -80,9 +80,11 @@ def process_document(input_path: str | Path) -> dict[str, Path]:
     logger.info("Starte OCR für: %s → %s", input_path, pdf_out)
 
     ocrmypdf.ocr(
-        input_file=str(input_path),
-        output_file=str(pdf_out),
-        language="deu",
+	input_path,          # 1. Argument: Input (ohne "input_file=")
+    	pdf_out,         # 2. Argument: Output (ohne "output_file=")
+	# redo_ocr=True,  # Ersetzt bestehenden Text und scannt die ganze Seite neu
+	force_ocr=True,  # Erzwingt die komplette Neugenerierung (kompatibel mit deskew/clean!)
+	language="deu",
         deskew=True,
         clean=True,
         optimize=1,

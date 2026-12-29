@@ -8,6 +8,14 @@
 # Der Wrapper aktiviert das conda-Environment automatisch und
 # übergibt alle Argumente an run_pipeline.py.
 
+
+# 1. Conda-Pfad ermitteln und die Umgebung aktivieren
+CONDA_PATH=$(conda info --base)
+source "$CONDA_PATH/etc/profile.d/conda.sh"
+
+# 2. Jetzt funktioniert das Aktivieren problemlos
+conda activate ocr-pipeline
+
 set -euo pipefail
 
 # --- Konfiguration -----------------------------------------------------------
